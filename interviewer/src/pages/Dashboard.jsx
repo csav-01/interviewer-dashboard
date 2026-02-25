@@ -1,11 +1,13 @@
 import React, { useState, useEffect } from "react";
+import Navbar from "../components/Navbar";
 import {
   Plus,
   Users,
-  FileText,
+  FileCode,
   Calendar,
   Clock,
   ChevronRight,
+  CheckCircle,
 } from "lucide-react";
 
 const colors = {
@@ -16,7 +18,7 @@ const colors = {
 };
 
 /* ===============================
-   MOCK DATA (Simulated API Data)
+   MOCK API DATA
 ================================= */
 
 const mockInterviews = [
@@ -48,22 +50,21 @@ const mockInterviews = [
 
 const mockActivities = [
   {
+    type: "scheduled",
     text: "Interview with Alex Johnson scheduled",
     time: "2 hours ago",
   },
   {
+    type: "user",
     text: "Arthur Smith joined your organization",
     time: "5 hours ago",
   },
   {
+    type: "completed",
     text: "Session completed with David Gallo",
     time: "1 day ago",
   },
 ];
-
-/* ===============================
-   DASHBOARD COMPONENT
-================================= */
 
 const Dashboard = () => {
   const [interviews, setInterviews] = useState([]);
@@ -71,77 +72,27 @@ const Dashboard = () => {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    const fetchData = async () => {
-      // Later: replace this with real API call
-      setTimeout(() => {
-        setInterviews(mockInterviews);
-        setActivities(mockActivities);
-        setLoading(false);
-      }, 400);
-    };
-
-    fetchData();
+    setTimeout(() => {
+      setInterviews(mockInterviews);
+      setActivities(mockActivities);
+      setLoading(false);
+    }, 400);
   }, []);
 
   return (
     <div style={{ background: "#F8FAFC", minHeight: "100vh", fontFamily: "Inter, sans-serif" }}>
-      
-      {/* NAVBAR */}
-      <div
-        style={{
-          display: "flex",
-          justifyContent: "space-between",
-          alignItems: "center",
-          padding: "20px 48px",
-          background: "white",
-          borderBottom: `1px solid ${colors.lightGray}`,
-          boxShadow: "0 1px 2px rgba(15,23,43,0.04)",
-        }}
-      >
-        <div style={{ display: "flex", alignItems: "center", gap: 20 }}>
-          <div style={{ fontWeight: 600, fontSize: 18, color: colors.black }}>
-            EnterView
-          </div>
-          <div style={{ color: colors.charcoal }}>Dashboard</div>
-        </div>
+      <Navbar />
 
-        <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
-          <div
-            style={{
-              width: 38,
-              height: 38,
-              borderRadius: "50%",
-              background: colors.blue,
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "center",
-              color: "white",
-              fontWeight: 600,
-              fontSize: 14,
-            }}
-          >
-            IT
-          </div>
-          <div>
-            <div style={{ fontWeight: 500 }}>Isaiah Tamayo</div>
-            <div style={{ fontSize: 12, color: colors.charcoal }}>
-              Interviewer
-            </div>
-          </div>
-        </div>
-      </div>
-
-      {/* MAIN */}
       <div style={{ maxWidth: 1400, margin: "0 auto", padding: "40px 48px" }}>
-        <h1 style={{ fontSize: 34, fontWeight: 600, color: colors.black }}>
+        <h1 style={{ fontSize: 34, fontWeight: 500, color: colors.black }}>
           Welcome back, Isaiah
         </h1>
-        <p style={{ color: colors.charcoal, marginTop: 6 }}>
+        <p style={{ color: "#64748B", marginTop: 6 }}>
           Here's what's happening with your interviews today.
         </p>
 
         {loading ? (
-          <p style={{ marginTop: 30 }}>Loading dashboard data...</p>
+          <p style={{ marginTop: 30 }}>Loading dashboard...</p>
         ) : (
           <>
             {/* ACTION CARDS */}
@@ -156,14 +107,14 @@ const Dashboard = () => {
               {[
                 { title: "New Interview", subtitle: "Schedule session", icon: <Plus size={20} />, color: "#2563EB" },
                 { title: "Invite Team", subtitle: "Add interviewers", icon: <Users size={20} />, color: "#7C3AED" },
-                { title: "Question Bank", subtitle: "Browse questions", icon: <FileText size={20} />, color: "#16A34A" },
+                { title: "Question Bank", subtitle: "Browse questions", icon: <FileCode size={20} />, color: "#16A34A" },
                 { title: "Calendar", subtitle: "View schedule", icon: <Calendar size={20} />, color: "#EA580C" },
               ].map((card, i) => (
                 <div
                   key={i}
                   style={{
                     background: "white",
-                    padding: "24px",
+                    padding: 24,
                     borderRadius: 16,
                     border: `1px solid ${colors.lightGray}`,
                     display: "flex",
@@ -188,7 +139,7 @@ const Dashboard = () => {
                   </div>
                   <div>
                     <div style={{ fontWeight: 500 }}>{card.title}</div>
-                    <div style={{ fontSize: 14, color: colors.charcoal }}>
+                    <div style={{ fontSize: 14, color: "#64748B" }}>
                       {card.subtitle}
                     </div>
                   </div>
@@ -205,7 +156,7 @@ const Dashboard = () => {
                 marginTop: 40,
               }}
             >
-              {/* UPCOMING */}
+              {/* UPCOMING INTERVIEWS */}
               <div
                 style={{
                   background: "white",
@@ -218,7 +169,7 @@ const Dashboard = () => {
                 <h3 style={{ fontWeight: 500, fontSize: 20 }}>
                   Upcoming Interviews
                 </h3>
-                <p style={{ color: colors.charcoal, marginBottom: 20 }}>
+                <p style={{ color: "#64748B", marginBottom: 20 }}>
                   Your scheduled interview sessions
                 </p>
 
@@ -236,6 +187,7 @@ const Dashboard = () => {
                     }}
                   >
                     <div style={{ display: "flex", gap: 16 }}>
+                      {/* CODE ICON (replaced FileText) */}
                       <div
                         style={{
                           width: 40,
@@ -245,10 +197,9 @@ const Dashboard = () => {
                           display: "flex",
                           alignItems: "center",
                           justifyContent: "center",
-                          color: colors.charcoal,
                         }}
                       >
-                        <FileText size={18} />
+                        <FileCode size={18} strokeWidth={1.8} />
                       </div>
 
                       <div>
@@ -268,33 +219,31 @@ const Dashboard = () => {
                                 interview.status === "scheduled"
                                   ? colors.blue
                                   : colors.charcoal,
-                              fontWeight: 600,
                             }}
                           >
                             {interview.status}
                           </span>
                         </div>
 
-                        <div style={{ fontSize: 14, color: colors.charcoal }}>
+                        <div style={{ fontSize: 14, color: "#64748B" }}>
                           Candidate: {interview.candidate}
                         </div>
 
                         <div
                           style={{
                             fontSize: 13,
-                            color: colors.charcoal,
+                            color: "#64748B",
                             display: "flex",
                             gap: 14,
-                            alignItems: "center",
                             marginTop: 4,
                           }}
                         >
-                          <span style={{ display: "flex", alignItems: "center", gap: 4 }}>
+                          <span style={{ display: "flex", gap: 4 }}>
                             <Calendar size={14} />
                             {interview.date}
                           </span>
 
-                          <span style={{ display: "flex", alignItems: "center", gap: 4 }}>
+                          <span style={{ display: "flex", gap: 4 }}>
                             <Clock size={14} />
                             {interview.time}
                           </span>
@@ -307,9 +256,25 @@ const Dashboard = () => {
                     <ChevronRight size={20} color={colors.charcoal} />
                   </div>
                 ))}
+
+                {/* VIEW ALL BUTTON */}
+                <button
+                  style={{
+                    width: "100%",
+                    padding: "14px",
+                    borderRadius: 14,
+                    border: `1px solid ${colors.lightGray}`,
+                    background: "#F8FAFC",
+                    fontWeight: 500,
+                    cursor: "pointer",
+                    marginTop: 8,
+                  }}
+                >
+                  View All Interviews
+                </button>
               </div>
 
-              {/* ACTIVITY */}
+              {/* RECENT ACTIVITY */}
               <div
                 style={{
                   background: "white",
@@ -322,47 +287,58 @@ const Dashboard = () => {
                 <h3 style={{ fontWeight: 500, fontSize: 20 }}>
                   Recent Activity
                 </h3>
-                <p style={{ color: colors.charcoal, marginBottom: 20 }}>
+                <p style={{ color: "#64748B", marginBottom: 24 }}>
                   Latest updates
                 </p>
 
-                {activities.map((activity, index) => (
-                  <div
-                    key={index}
-                    style={{
-                      display: "flex",
-                      gap: 14,
-                      paddingBottom: 16,
-                      marginBottom: 16,
-                      borderBottom:
-                        index !== activities.length - 1
-                          ? `1px solid ${colors.lightGray}`
-                          : "none",
-                    }}
-                  >
+                {activities.map((activity, index) => {
+                  const iconStyles =
+                    activity.type === "scheduled"
+                      ? { bg: "#DBEAFE", color: "#2563EB", icon: <Calendar size={16} /> }
+                      : activity.type === "user"
+                      ? { bg: "#DBEAFE", color: "#2563EB", icon: <Users size={16} /> }
+                      : { bg: "#DBEAFE", color: "#2563EB", icon: <FileCode size={16} /> };
+
+                  return (
                     <div
+                      key={index}
                       style={{
-                        width: 34,
-                        height: 34,
-                        borderRadius: "50%",
-                        background: "#DBEAFE",
                         display: "flex",
-                        alignItems: "center",
-                        justifyContent: "center",
-                        color: colors.blue,
+                        gap: 12,
+                        paddingBottom: 18,
+                        marginBottom: 18,
+                        borderBottom:
+                          index !== activities.length - 1
+                            ? `1px solid ${colors.lightGray}`
+                            : "none",
                       }}
                     >
-                      <Clock size={16} />
-                    </div>
+                      <div
+                        style={{
+                          width: 36,
+                          height: 36,
+                          borderRadius: "50%",
+                          background: iconStyles.bg,
+                          display: "flex",
+                          alignItems: "center",
+                          justifyContent: "center",
+                          color: iconStyles.color,
+                        }}
+                      >
+                        {iconStyles.icon}
+                      </div>
 
-                    <div>
-                      <div style={{ fontSize: 14 }}>{activity.text}</div>
-                      <div style={{ fontSize: 13, color: colors.charcoal }}>
-                        {activity.time}
+                      <div>
+                        <div style={{ fontSize: 14 }}>
+                          {activity.text}
+                        </div>
+                        <div style={{ fontSize: 13, color: "#64748B", marginTop: 4 }}>
+                          {activity.time}
+                        </div>
                       </div>
                     </div>
-                  </div>
-                ))}
+                  );
+                })}
               </div>
             </div>
           </>
